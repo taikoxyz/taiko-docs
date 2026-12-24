@@ -494,7 +494,7 @@ Alternatively, set a `--blob.server` URL pointing to a blob indexer service.
 
 ### Grafana Dashboard (Docker)
 
-A Grafana dashboard runs at `http://localhost:3001` (or your custom `GRAFANA_PORT`):
+Grafana uses host port `3001` by default. Set `PORT_GRAFANA` in `.env` to change the host port.
 
 ```
 http://localhost:3001/d/L2ExecutionEngine/l2-execution-engine-overview
