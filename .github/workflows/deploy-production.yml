@@ -1,7 +1,6 @@
 name: Deploy Production
 
 env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
 on:
@@ -13,9 +12,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   deploy-production:
     runs-on: ubuntu-latest
+    environment: docs-production
 
     steps:
       - name: Checkout repository
@@ -27,5 +31,10 @@ jobs:
           node-version: 24
           check-latest: true
 
+      - name: Sign in to Vercel with OIDC
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ secrets.VERCEL_ORG_ID }}
+
       - name: Deploy to Vercel
-        run: npx vercel@latest deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@69.5.0 deploy --prod --yes
